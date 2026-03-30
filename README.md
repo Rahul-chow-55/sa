@@ -9,10 +9,13 @@
 
 - **🎙️ Voice-First Interface**: A hands-free experience where workers can file complaints or ask legal questions simply by speaking.
 - **🗣️ Multi-lingual Transcription**: Real-time speech-to-text supporting both **English** and **Telugu**, ensuring accessibility for a wider demographic.
-- **🤖 AI Grievance Assistant**: Powered by **Google Gemini**, the system automatically analyzes voice inputs to provide instant legal guidance and structured complaint summaries.
+- **🤖 AI Rights Guardian**: A real-time legal companion that answers questions about labor laws, minimum wages, and safety rules using **Gemini 1.5 Flash**.
+- **🚨 Emergency SOS System**: One-tap emergency alert that notifies local volunteers and emergency services via SMS during site accidents.
+- **📸 AI-Powered Hazard Analysis**: Uses **Gemini Vision** to analyze site photos for safety violations and automatically drafts complaints with legal context.
 - **📋 Admin Dashboard**: A centralized portal for administrators to manage worker grievances, update their status, and publish new government schemes.
 - **🏛️ Unified Welfare Portal**: Direct access to the latest government schemes (like E-Shram, PM-SYM) with automated eligibility checks.
 - **💬 SMS Notifications**: Automated status updates for filed complaints, keeping workers informed without needing constant internet access.
+- **💰 Wage & Nearby Support**: Instantly check minimum wage rates and find nearby labor support centers.
 
 ---
 
@@ -48,16 +51,9 @@
    cd "SAATHI APP/nyaya-saathi"
    ```
 
-2. **Install Frontend Dependencies**:
+2. **Install all dependencies** (Frontend & Backend):
    ```bash
-   npm install
-   ```
-
-3. **Install Server Dependencies**:
-   ```bash
-   cd server
-   npm install
-   cd ..
+   npm run install:all
    ```
 
 ### Configuration
@@ -74,16 +70,30 @@ VITE_FIREBASE_APP_ID=your_appId
 VITE_GEMINI_API_KEY=your_gemini_key
 ```
 
+Also, add a `.env` in the `server/` directory for Twilio and DB credentials:
+
+```env
+MONGO_URI=your_mongodb_uri
+TWILIO_ACCOUNT_SID=your_sid
+TWILIO_AUTH_TOKEN=your_token
+PORT=3001
+```
+
 ### Running the Project
 
-1. **Start the Frontend**:
+1. **Start both Frontend & Backend**:
    ```bash
    npm run dev
    ```
 
-2. **Start the SMS Server**:
+2. **Start Frontend only**:
    ```bash
-   node server/sms-server.js
+   npm run dev:frontend
+   ```
+
+3. **Start Backend only**:
+   ```bash
+   npm run dev:backend
    ```
 
 ---

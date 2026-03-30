@@ -13,12 +13,25 @@ const firebaseConfig = {
   appId: import.meta.env.VITE_FIREBASE_APP_ID
 };
 
+// Valid key check
+const isKeyValid = (key) => key && key !== 'your_actual_api_key_here';
+
+if (!isKeyValid(firebaseConfig.apiKey)) {
+  console.warn("⚠️ Firebase API Key is missing or invalid. Please update your .env file.");
+}
+
 // Initialize Firebase
-const app = initializeApp(firebaseConfig);
+const app = isKeyValid(firebaseConfig.apiKey) 
+  ? initializeApp(firebaseConfig) 
+  : { 
+      // dummy app object to avoid crashing but still show warnings
+      options: {}, 
+      name: '[DEFAULT]-Fallback' 
+    };
 
 // Initialize Services
-const db = getFirestore(app);
-const auth = getAuth(app);
-const storage = getStorage(app);
+const db = isKeyValid(firebaseConfig.apiKey) ? getFirestore(app) : null;
+const auth = isKeyValid(firebaseConfig.apiKey) ? getAuth(app) : null;
+const storage = isKeyValid(firebaseConfig.apiKey) ? getStorage(app) : null;
 
 export { db, auth, storage };
